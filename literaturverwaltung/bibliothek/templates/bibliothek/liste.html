@@ -1,0 +1,24 @@
+{% extends "bibliothek/basis.html" %}
+{% block inhalt %}
+  <a href="{% url 'buch_neu' %}">Neues Buch</a>
+  <table>
+    <thead>
+      <tr>
+        <th>Titel</th><th>Autor</th><th>Jahr</th><th>Aktion</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for buch in buecher %}
+      <tr>
+        <td>{{ buch.titel }}</td>
+        <td>{{ buch.autor }}</td>
+        <td>{{ buch.erscheinungsjahr }}</td>
+        <td>
+          <a href="{% url 'buch_bearbeiten' buch.id %}">Bearbeiten</a>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
+
